@@ -52,7 +52,7 @@ sn-docs locales          List available languages
 | `-v, --release-version` | search | `current` | Release version: `current` (default), a release name (e.g. `zurich`), or `any` for all releases |
 | `-n, --limit` | search | `10` | Results per page |
 | `-p, --page` | search | `1` | Page number |
-| `--json` | search | — | Raw JSON output |
+| `--json` | search, suggest, locales | — | Raw JSON output |
 
 ### Examples
 
@@ -74,9 +74,11 @@ sn-docs get "https://www.servicenow.com/docs/api/khub/maps/abc/topics/xyz/conten
 
 # Get suggestions while typing
 sn-docs suggest "flow des"
+sn-docs suggest "flow des" --json  # Array of suggestion strings
 
 # List available languages
 sn-docs locales
+sn-docs locales --json  # Array of locales with numeric article counts
 ```
 
 ### Release versions
