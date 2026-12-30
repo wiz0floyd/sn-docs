@@ -77,9 +77,14 @@ program
 program
   .command('suggest <input>')
   .description('Get search suggestions for a partial query')
-  .action(async (input: string) => {
+  .option('--json', 'Output raw JSON')
+  .action(async (input: string, opts: { json?: boolean }) => {
     try {
       const suggestions = await suggest(input);
+      if (opts.json) {
+        console.log(JSON.stringify(suggestions, null, 2));
+        return;
+      }
       suggestions.forEach(s => console.log(s));
     } catch (err) {
       handleError(err);
@@ -89,9 +94,14 @@ program
 program
   .command('locales')
   .description('List available documentation languages')
-  .action(async () => {
+  .option('--json', 'Output raw JSON')
+  .action(async (opts: { json?: boolean }) => {
     try {
       const locales = await getLocales();
+      if (opts.json) {
+        console.log(JSON.stringify(locales, null, 2));
+        return;
+      }
       const p = (s: string, n: number) => s.padEnd(n);
       console.log(`${p('Lang', 8)}${p('Label', 22)}Articles`);
       console.log('-'.repeat(38));
